@@ -1,51 +1,57 @@
 # SiuSik Agent
 
-A small Python demonstration of embodied interaction in *In her company*.
+**Why should an AI character’s life revolve around the player?**
 
-Imagine looking up from the height of a cat. SiuSik reaches towards you. If you stay still, did you want her to pick you up? If you hold a key, have you decided what she will do?
+In the game [*In her company*](https://jackliu-dev.pages.dev/projects/in-her-company/?lang=en), **you play Black, a silent cat** on the bank of Hong Kong’s Tuen Mun River. SiuSik has a life of her own. Either of you can approach the other or walk away, but she has more power than you do to change the world you share.
 
-The player controls Black, a nonverbal cat. SiuSik can act independently and has more power to change their surroundings. This example explores how to keep the two characters' actions distinct and leave the meaning of a gesture open to interpretation.
+My final-year research in Cultural Studies at CUHK explores *techno-intimacy* through this game. Given that difference in power, when, if ever, does sharing a place with SiuSik feel like being close to her?
+
+## What does staying still mean?
+
+SiuSik reaches down. You stay still. Maybe you want her to pick you up. Maybe you’re watching the river.
+
+I want SiuSik to be free to make the first move. I also want you to be able to sit there without the game deciding what you meant. You can see that choice in the last two lines of the Python demo.
+
+```text
+Black's motion     still
+Cause of motion    unknown
+```
+
+In the [Unreal Engine prototype](PROGRESS.md), I separate what SiuSik intends to do, what the game allows her to do, and what we can observe afterwards. You can [run three examples](#run-the-examples) of how that distinction works.
+
+## Three questions you can test
+
+### 1. Who decides whether SiuSik picks you up?
+
+Holding `F` cannot make SiuSik reach for you. Once she reaches, the lift begins only if you hold `F` and the simulation reports physical support. Either of you can end it.
+
+| Step in [the example](demo.py) | Result |
+| --- | --- |
+| Black holds `F` alone | Idle |
+| SiuSik reaches | Reaching |
+| Black has support with `F` released | Reaching |
+| Black has support with `F` held | Carrying |
+| Black releases `F` | Lowering begins in that frame |
+| Black is still above the ground | Lowering continues |
+| Black reaches the ground | Idle |
+
+Try changing the fourth frame in [demo.py](demo.py) to `Frame(support=True)`. The carrying phase will never begin. In a game, the physics engine would supply the support and ground checks.
+
+### 2. What if SiuSik stops halfway?
+
+Each request to walk gets a new ID. Once a walk stops, replaying its request has no effect. SiuSik can still start a new walk. The `RouteTests` in [test_agency.py](test_agency.py) also check that a late cancellation cannot interrupt a newer walk.
+
+### 3. Do smaller waves mean the water level fell?
+
+In the river example, wave amplitude falls from 2 cm to 1 cm while the water level stays at 4 cm. Without a second reading, [the code](agency.py) leaves the change unresolved. The same principle applies to Black. We can see that Black stayed still. To learn what that meant to the player, we’d have to ask.
 
 ## Run the examples
 
-Use Python 3.9 or newer. From the directory containing this README, run the following commands.
+Run these commands with Python 3.9 or newer from the directory containing this README.
 
 ```sh
 python3 -B demo.py
 python3 -B -m unittest -v
 ```
 
-The examples run offline with the Python standard library. The code is a standalone reconstruction of selected rules using synthetic inputs. It contains no Unreal project, live model, player records or research transcripts.
-
-## Three questions you can test
-
-### 1. Who starts and ends a lift?
-
-In the example, SiuSik initiates a reach. For Black to be lifted, the player must keep F held and the simulation must report support. The player can withdraw. So can SiuSik.
-
-| Input in the scripted sequence | Result |
-| --- | --- |
-| Black holds F without a reach | Idle |
-| SiuSik reaches, support is present, F is released | Reaching |
-| F is held and there is support | Carrying |
-| Black releases F | Lowering begins in that frame |
-| The ground is confirmed | Idle |
-
-Try changing the fourth frame in [demo.py](demo.py) to `Frame(support=True)`. The carrying phase will never begin. The program consumes frame observations. A physics engine would supply the support and ground checks.
-
-### 2. Can a stopped movement restart itself?
-
-A route has an increasing request ID. Cancelling a route retires its request. A delayed repeat cannot restart it. A later request can begin another approach. See the two tests in `RouteTests` for the reverse case, where an old cancellation arrives after a new action.
-
-### 3. What does the agent actually know?
-
-The water example compares wave amplitude and water level separately. A smaller wave can coexist with an unchanged level. If Black remains still, the record can say that Black stayed still. The cause remains unknown. With no new measurement the outcome stays unresolved.
-
-## Where to look
-
-- [agency.py](agency.py) contains the state transitions and observation rules.
-- [demo.py](demo.py) runs three short, deterministic examples.
-- [test_agency.py](test_agency.py) covers release, interruption, stale requests, missing evidence and other boundary cases.
-- [PROGRESS.md](PROGRESS.md) separates the scope of this sample from the development build.
-
-These examples demonstrate the behaviour of rules under chosen inputs. They cannot establish how often a model initiates an action or how a human player experiences an encounter.
+This standalone Python sample runs offline using just the standard library. It uses synthetic inputs and includes no Unreal project, live model, player records or research transcripts. The 13 tests check how the rules behave under those inputs. How often SiuSik initiates contact in the game and how players experience it remain open questions.
