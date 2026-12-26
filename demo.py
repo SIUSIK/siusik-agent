@@ -20,6 +20,13 @@ def main() -> None:
         phase = advance(phase, frame)
         print(f"  {index}  {label:<24}  {phase.value}")
 
+    print("\n   Try the same lift with F held throughout:")
+    for label, frame in (
+        ("SiuSik continues", Frame(held=True, support=True)),
+        ("SiuSik withdraws", Frame(held=True, support=True, withdrawn=True)),
+    ):
+        print(f"     {label:<24} {advance(Phase.CARRYING, frame).value}")
+
     print("\n2. Can a cancelled approach start itself again?")
     route = Route()
     route.request(1)
@@ -30,6 +37,8 @@ def main() -> None:
     print("\n3. What changed at the river?")
     before = WaterReading(wave_cm=2.0, level_cm=4.0)
     after = WaterReading(wave_cm=1.0, level_cm=4.0)
+    if observe_water(before, None) is None:
+        print("  No second reading  unknown")
     report = observe_water(before, after, black_visible=True, motion="still")
     if report is not None:
         print(f"  Waves calmed       {report.waves_calmed}")

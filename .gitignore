@@ -4,3 +4,23 @@ __pycache__/
 .DS_Store
 .env*
 *.log
+
+# Keep local sessions, recordings and Unreal assets out of the sample.
+private/
+recordings/
+sessions/
+traces/
+*.jsonl
+*.jsonl.gz
+*.uasset
+*.umap
+*.uproject
+*.mov
+*.mp4
+*.wav
+
+# Local credentials and model files
+*.key
+*.pem
+*.gguf
+*.safetensors

@@ -33,6 +33,16 @@ class ContactTests(unittest.TestCase):
         self.assertEqual(advance(phase, Frame(held=True, support=True)), Phase.LOWERING)
         self.assertEqual(advance(phase, Frame(grounded=True)), Phase.IDLE)
 
+    def test_held_signal_cannot_restart_a_lift_after_siusik_withdraws(self):
+        held = Frame(held=True, support=True)
+        phase = advance(Phase.CARRYING, Frame(held=True, support=True, withdrawn=True))
+        self.assertEqual(phase, Phase.LOWERING)
+        phase = advance(phase, held)
+        self.assertEqual(phase, Phase.LOWERING)
+        phase = advance(phase, Frame(held=True, support=True, grounded=True))
+        self.assertEqual(phase, Phase.IDLE)
+        self.assertEqual(advance(phase, held), Phase.IDLE)
+
     def test_lost_support_or_either_actor_withdrawing_starts_lowering(self):
         for frame in (Frame(held=True), Frame(held=True, support=True, withdrawn=True),
                       Frame(held=True, support=True, departing=True)):

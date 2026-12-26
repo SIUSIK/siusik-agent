@@ -1,5 +1,27 @@
 # Development notes
 
+[English](README.md) · [繁體中文](README.zh-Hant.md)
+
+## 26 December 2026
+
+### What happens if Black keeps holding on?
+
+The first [example](demo.py) now shows two continuations of the same lift. Keep the same support and the same player input. In one case SiuSik continues. In the other she begins to lower Black. The new [test](test_agency.py) follows that second case to the ground and checks that holding the button cannot start another lift by itself.
+
+The river example now also prints the result of removing the second reading. When both readings are present, the level is unchanged. With one reading, the change is unknown.
+
+### How this connects to the game
+
+In the Unreal prototype, I’m checking what happens when either side ends contact. Can Black move freely again? Can the player tell who ended the interaction? A test can check the first question. For the second, I need to hear what players noticed.
+
+The standalone suite now has **14 tests**. It uses the same three synthetic examples and runs without a game installation. The game has separate checks.
+
+### 本次更新
+
+假如 Black 一直按住按鍵，SiuSik 仍然可以主動放下牠。新增的測試一路跟到 Black 着地，確認按鍵持續按下也不會自動再抱起。河面示例則讓你比較「水位不變」和「欠缺第二次讀數」兩種情況。
+
+我也在遊戲原型中檢查雙方中止接觸的情況。放下 Black 後，牠能否再次自由走動？玩家又能否看出是誰先放手？第一條可以用程式測試，第二條要聽玩家怎樣說。公開版的 14 項 Python 測試只使用模擬資料。
+
 ## 23 December 2026
 
 ### Standalone Python sample

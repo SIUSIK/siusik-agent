@@ -1,10 +1,18 @@
 # SiuSik Agent
 
+**English** · [繁體中文](README.zh-Hant.md)　|　[Run the examples](#run-the-examples) · [Development notes](PROGRESS.md)
+
 **Why should an AI character’s life revolve around the player?**
 
 In the game [*In her company*](https://jackliu-dev.pages.dev/projects/in-her-company/?lang=en), **you play Black, a silent cat** on the bank of Hong Kong’s Tuen Mun River. SiuSik has a life of her own. Either of you can approach the other or walk away, but she has more power than you do to change the world you share.
 
-My final-year research in Cultural Studies at CUHK explores *techno-intimacy* through this game. Given that difference in power, when, if ever, does sharing a place with SiuSik feel like being close to her?
+Neither of you speaks. When she stops beside you, what makes it feel as though she stopped *for you*?
+
+I’m Jack Liu. I’m exploring *techno-intimacy* in my final-year Cultural Studies project at The Chinese University of Hong Kong. Given that difference in power, when, if ever, does sharing a place with SiuSik feel like being close to her?
+
+I designed the characters, the world and the rules of interaction. I use AI tools to generate code for the Unreal Engine prototype and Python tests.
+
+This repository contains **three small, runnable examples**. They use made-up events so you can change one condition at a time. [What has been tested?](PROGRESS.md)
 
 ## What does staying still mean?
 
@@ -17,7 +25,7 @@ Black's motion     still
 Cause of motion    unknown
 ```
 
-In the [Unreal Engine prototype](PROGRESS.md), I separate what SiuSik intends to do, what the game allows her to do, and what we can observe afterwards. You can [run three examples](#run-the-examples) of how that distinction works.
+The prototype keeps three questions separate. What did SiuSik intend? What happened in the world? What did the encounter mean to the player? Only the player can answer the last one.
 
 ## Three questions you can test
 
@@ -35,7 +43,14 @@ Holding `F` cannot make SiuSik reach for you. Once she reaches, the lift begins 
 | Black is still above the ground | Lowering continues |
 | Black reaches the ground | Idle |
 
-Try changing the fourth frame in [demo.py](demo.py) to `Frame(support=True)`. The carrying phase will never begin. In a game, the physics engine would supply the support and ground checks.
+Now keep `F` held and leave the physical support unchanged. In [demo.py](demo.py), two copies of the same moment differ only in whether SiuSik chooses to put Black down.
+
+```text
+SiuSik continues         carrying
+SiuSik withdraws         lowering
+```
+
+Try changing the fourth frame of the seven-step sequence to `Frame(support=True)`. That sequence never reaches `carrying`. The two comparisons above start separately from `carrying`, so you can still see what happens when she lets go.
 
 ### 2. What if SiuSik stops halfway?
 
@@ -43,7 +58,7 @@ Each request to walk gets a new ID. Once a walk stops, replaying its request has
 
 ### 3. Do smaller waves mean the water level fell?
 
-In the river example, wave amplitude falls from 2 cm to 1 cm while the water level stays at 4 cm. Without a second reading, [the code](agency.py) leaves the change unresolved. The same principle applies to Black. We can see that Black stayed still. To learn what that meant to the player, we’d have to ask.
+In the river example, wave amplitude falls from 2 cm to 1 cm while the water level stays at 4 cm. Remove the second reading and [the code](agency.py) leaves the change unknown. A missing reading cannot tell us that the water stayed the same. The same principle applies to Black. We can see that Black stayed still. To learn what that meant to the player, we’d have to ask.
 
 ## Run the examples
 
@@ -54,4 +69,8 @@ python3 -B demo.py
 python3 -B -m unittest -v
 ```
 
-This standalone Python sample runs offline using just the standard library. It uses synthetic inputs and includes no Unreal project, live model, player records or research transcripts. The 13 tests check how the rules behave under those inputs. How often SiuSik initiates contact in the game and how players experience it remain open questions.
+The sample runs offline with the Python standard library. The [14 tests](test_agency.py) check how the rules behave with synthetic inputs. They cannot tell us how often SiuSik initiates contact in the game or how players experience it.
+
+## What is public?
+
+This repository contains the standalone sample, tests and development notes. The game, its character writing, artwork, live controller, recordings and research materials remain separate. No licence to reuse the game, its characters or its assets is offered here.
