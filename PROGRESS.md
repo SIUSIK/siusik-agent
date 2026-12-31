@@ -2,6 +2,12 @@
 
 [English](README.md) · [繁體中文](README.zh-Hant.md)
 
+## 31 December 2026 · Remembering a partial action
+
+The fourth offline example separates intention, dispatch and measurement. It preserves a location as past evidence. Six new cases cover partial delivery, old tickets, failed attempts, contradictory receipts, observation without action and ambiguous duplicate steps. These twenty checks across the two suites establish behaviour only for the synthetic examples. They provide no player outcomes or live game success rate.
+
+第四個離線例子分開意圖、派發及實測，並保留過去的位置。新增六項測試，涵蓋部分完成、舊回報、失敗、矛盾證據、單純觀察及步驟編號重複。兩組合共二十項測試只驗證示例規則。遊戲中的實際表現和玩家理解仍須另外研究。
+
 ## 26 December 2026
 
 ### What happens if Black keeps holding on?
